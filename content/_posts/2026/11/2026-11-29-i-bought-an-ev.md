@@ -16,7 +16,7 @@ I've thought about getting an EV the last two times I needed a car. Both times, 
 
 What changed is the house. I bought one this summer, and it came with solar panels and an EV charger already installed. It's hard to keep buying gas when the house is ready to fuel the car.
 
-I also changed my mind about range. Technology Connections and Hank Green both have videos that walked me through it, and the honest answer is that I almost never drive 300 miles in one go. When I do, I stop anyway. My bladder doesn't have 300 miles of range. I'm stopping to pee and grab a snack whether the car needs it or not.
+I also changed my mind about range. [A video from Technology Connections](https://youtu.be/5NG4hycq8n0) and two from Hank Green ([one](https://youtu.be/wbmCIQHYUCs), [two](https://youtu.be/gp5KF2IhUtY)) walked me through it, and the honest answer is that I almost never drive 300 miles in one go. When I do, I stop anyway. My bladder doesn't have 300 miles of range. I'm stopping to pee and grab a snack whether the car needs it or not.
 
 Day to day, I don't even need to keep it charged to 100%.
 
@@ -24,11 +24,15 @@ There's more to say about range, and I want to say it after I've actually lived 
 
 ## Why this one
 
-I didn't shop around. I loved my Outback, and the Trailseeker is the closest thing to an electric Outback that exists right now. That was the whole decision.
+I didn't shop around. I loved my Outback, and the Trailseeker is the closest thing to an electric Outback that exists right now. The model was easy.
+
+New or used was harder. Hank makes the point that buying a used EV is better than buying a new one, and I generally agree. But the Trailseeker is so new that used ones are extremely hard to find.
+
+I also didn't have time to wait. The Outback lease was ending, and we're a single-car household. Without that deadline, I could have waited for a used one to show up. With it, my choices were a new Trailseeker or another gas car, and I absolutely did not want another gas car.
 
 ## Why I bought instead of leased
 
-The Outback was a 2024 lease, and the lease was up, so I turned it in. This time I bought.
+The Outback was a 2024 lease. This time I bought.
 
 I want to keep this car for a long time. I also drive more than a lease allows. I went 2,500 miles over on the Outback, and those overage charges add up fast.
 
