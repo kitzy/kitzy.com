@@ -16,7 +16,7 @@ I've thought about getting an EV the last two times I needed a car. Both times, 
 
 What changed is the house. I bought one this summer, and it came with solar panels and an EV charger already installed. It's hard to keep buying gas when the house is ready to fuel the car.
 
-I also changed my mind about range. [A video from Technology Connections](https://youtu.be/5NG4hycq8n0) and two from Hank Green ([one](https://youtu.be/wbmCIQHYUCs), [two](https://youtu.be/gp5KF2IhUtY)) walked me through it, and the honest answer is that I almost never drive 300 miles in one go. When I do, I stop anyway. My bladder doesn't have 300 miles of range. I'm stopping to pee and grab a snack whether the car needs it or not.
+I also changed my mind about range. Three videos did most of the work: Technology Connections' [Don't overthink electric car charging](https://youtu.be/5NG4hycq8n0), and Hank Green's [The Dumbest Things EV Owners Do](https://youtu.be/wbmCIQHYUCs) and [Questions About EVs? I Have Answers.](https://youtu.be/gp5KF2IhUtY) The honest answer is that I almost never drive 300 miles in one go. When I do, I stop anyway. My bladder doesn't have 300 miles of range. I'm stopping to pee and grab a snack whether the car needs it or not.
 
 Day to day, I don't even need to keep it charged to 100%.
 
