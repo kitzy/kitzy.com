@@ -3,7 +3,7 @@ layout: post
 title: "I bought an EV"
 description: "I picked up a Subaru Trailseeker on Friday. It's my first electric car, and the first step toward getting my house off fossil fuels."
 date: 2026-11-29
-tags: [life, EV, energy]
+tags: [life, EV, electrify everything]
 ---
 
 On Friday I picked up a 2027 Subaru Trailseeker. It's my first electric car.
