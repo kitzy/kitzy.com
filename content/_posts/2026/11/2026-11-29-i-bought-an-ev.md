@@ -8,7 +8,7 @@ tags: [life, EV, electrify everything]
 
 On Friday I picked up a 2027 Subaru Trailseeker. It's my first electric car.
 
-I drove about 100 miles to Parsippany to get it, because that was the closest dealership that actually had one.
+I drove to a dealer in Parsippany to get it. That's only 37 miles, but with traffic it was about an hour each way. It was the only dealership within 100 miles that actually had one.
 
 ## Why now
 
@@ -67,5 +67,7 @@ The goal is to run on as much of my own solar as I can and use the grid only whe
 ## The point
 
 If you've been ruling out an EV because of range, look at how you actually drive. For most people, an EV is probably more practical than you think. It was for me. I just needed someone to walk me through the math.
+
+If you're curious about EVs, and especially if you're skeptical, watch the four videos I linked above. They took me from "it would be nice to have an EV, but I don't think it's practical" to "there is absolutely no reason for me not to own an EV right now."
 
 On Friday I picked up my first electric car. It isn't the last change I'm planning.
