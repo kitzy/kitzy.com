@@ -90,7 +90,7 @@ social:
 # layers its overrides on top; `fonts` is an optional Google Fonts URL.
 # The visitor's choice is stored in localStorage under "kitzy-theme".
 themes:
-  default: lcars
+  default: man
   options:
     - id: lcars
       name: "LCARS"
