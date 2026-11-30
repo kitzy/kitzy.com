@@ -2,7 +2,7 @@
 layout: post
 title: "Natural person of record"
 description: "Speculative fiction about a future where AI does the work and a human signs for it."
-date: 2026-11-29
+date: 2026-11-30
 tags: [AI, speculative fiction]
 ---
  
