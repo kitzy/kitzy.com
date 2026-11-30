@@ -22,7 +22,7 @@ hide_updated_on: true
                 </div>
             </div>
             <p class="speaking-description">
-                Recorded live at X World in Melbourne, where the first question was who would win in a fight between a swan and a jellyfish. (Swan. All day. Have you ever met one?) Once that was settled, Andy Rana and I talked about my two-part talk on managing devices as code in a Git repo and what that unlocks: letting AI make changes through pull requests a human reviews, instead of turning an agent loose on every computer in your fleet. We also got into treating AI like an eager junior engineer, why being a problem solver matters more than any job title, and coming back to the Australian Mac admin community for the first time in ten years.
+                Recorded live at X World in Melbourne, where the first question was who would win in a fight between a swan and a jellyfish. (Swan. All day.) After that, I talked about managing devices as code and letting AI make changes through pull requests a human reviews and approves.
             </p>
         </div>
 
