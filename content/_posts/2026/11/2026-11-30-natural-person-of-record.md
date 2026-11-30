@@ -38,7 +38,7 @@ The FAQ page had a section called *Why a human?* It read, in full:
  
 Customer reviews mentioned Dana by name. *Dana was so thorough. Dana caught things our last inspector missed. Thank you Dana!!* She had never spoken to any of them. She had never been inside any of their houses.
  
-She tried not to read the reviews. She read the reviews.
+She tried not to read the reviews.
  
 ## Fair condition
  
