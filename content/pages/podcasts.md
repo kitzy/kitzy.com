@@ -13,6 +13,22 @@ hide_updated_on: true
         <div class="speaking-item">
             <div class="speaking-header">
                 <h3 class="speaking-title">
+                    <a href="https://podcast.macadmins.org/2026/09/02/episode-475-live-at-x-world-2026/" target="_blank" rel="noopener noreferrer">
+                        MacAdmins Podcast - Episode 475: Live at X World 2026
+                    </a>
+                </h3>
+                <div class="speaking-meta">
+                    <span class="speaking-date">September 2, 2026</span>
+                </div>
+            </div>
+            <p class="speaking-description">
+                Recorded live at X World in Melbourne, where the first question was who would win in a fight between a swan and a jellyfish. (Swan. All day. Have you ever met one?) Once that was settled, Andy Rana and I talked about my two-part talk on managing devices as code in a Git repo and what that unlocks: letting AI make changes through pull requests a human reviews, instead of turning an agent loose on every computer in your fleet. We also got into treating AI like an eager junior engineer, why being a problem solver matters more than any job title, and coming back to the Australian Mac admin community for the first time in ten years.
+            </p>
+        </div>
+
+        <div class="speaking-item">
+            <div class="speaking-header">
+                <h3 class="speaking-title">
                     <a href="https://podcast.macadmins.org/2025/10/28/episode-434-learning-new-lore-with-kitzy/" target="_blank" rel="noopener noreferrer">
                         MacAdmins Podcast - Episode 434: Learning New Lore with Kitzy
                     </a>
