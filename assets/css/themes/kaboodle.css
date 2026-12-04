@@ -1,0 +1,908 @@
+/* =========================================================
+   Kitzy's Kaboodle theme
+   Welcome 2 my homepage!!! Layered on top of styles.css (LCARS):
+   it remaps the --lcars-* palette onto a GeoCities-circa-2001
+   palette, then piles on every bit of kitsch CSS can manage
+   without a single animated GIF. Best viewed at 800x600.
+   All motion is switched off under prefers-reduced-motion.
+   ========================================================= */
+
+:root {
+    color-scheme: dark;
+
+    --kb-space: #05001a;
+    --kb-panel: rgba(0, 0, 40, 0.88);
+    --kb-panel-alt: #14004a;
+    --kb-chip: #000000;
+    --kb-silver: #c0c0c0;
+    --kb-silver-light: #ffffff;
+    --kb-silver-dark: #808080;
+    --kb-text: #ffffff;
+    --kb-muted: #ccccff;
+    --kb-yellow: #ffff00;
+    --kb-lime: #00ff00;
+    --kb-cyan: #00ffff;
+    --kb-magenta: #ff00ff;
+    --kb-pink: #ff66cc;
+    --kb-orange: #ff9900;
+    --kb-red: #ff3333;
+    --kb-red-rgb: 255, 51, 51;
+
+    --kb-rainbow: linear-gradient(90deg, #ff0000, #ff9900, #ffff00, #00ff00, #00ffff, #3366ff, #ff00ff, #ff0000);
+
+    --font-display: 'Comic Sans MS', 'Comic Neue', 'Chalkboard SE', cursive;
+    --font-body: 'Comic Sans MS', 'Comic Neue', 'Chalkboard SE', cursive;
+    --font-mono: 'Courier New', Courier, monospace;
+
+    /* Starfield tile: a few dots of different sizes on deep space */
+    --kb-stars: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cg fill='%23fff'%3E%3Ccircle cx='12' cy='20' r='1'/%3E%3Ccircle cx='70' cy='8' r='0.6'/%3E%3Ccircle cx='130' cy='34' r='1.4'/%3E%3Ccircle cx='40' cy='70' r='0.7'/%3E%3Ccircle cx='98' cy='88' r='1'/%3E%3Ccircle cx='150' cy='110' r='0.6'/%3E%3Ccircle cx='22' cy='128' r='1.2'/%3E%3Ccircle cx='84' cy='146' r='0.7'/%3E%3C/g%3E%3Cg fill='%23ffff99'%3E%3Cpath d='M58 112l2 5 5 2-5 2-2 5-2-5-5-2 5-2z'/%3E%3Cpath d='M118 60l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z'/%3E%3C/g%3E%3C/svg%3E");
+    --kb-stars-2: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='230' height='230'%3E%3Cg fill='%23ccf'%3E%3Ccircle cx='30' cy='50' r='0.8'/%3E%3Ccircle cx='160' cy='20' r='1'/%3E%3Ccircle cx='200' cy='150' r='0.8'/%3E%3Ccircle cx='90' cy='190' r='1.1'/%3E%3Ccircle cx='120' cy='110' r='0.6'/%3E%3C/g%3E%3C/svg%3E");
+
+    /* Sparkle cursor */
+    --kb-cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z' fill='%23ffff00' stroke='%23ff00ff' stroke-width='1.2'/%3E%3C/svg%3E") 12 12, auto;
+}
+
+/* Remap the LCARS palette onto the Kaboodle palette */
+:root {
+    --lcars-black: var(--kb-space);
+    --lcars-panel: var(--kb-panel);
+    --lcars-panel-alt: var(--kb-panel-alt);
+    --lcars-code-bg: var(--kb-chip);
+    --lcars-chip-bg: var(--kb-chip);
+    --lcars-border: var(--kb-magenta);
+    --lcars-border-strong: var(--kb-cyan);
+    --lcars-text: var(--kb-text);
+    --lcars-muted: var(--kb-muted);
+    --lcars-muted-2: var(--kb-muted);
+    --lcars-heading: var(--kb-yellow);
+    --lcars-orange: var(--kb-orange);
+    --lcars-gold: var(--kb-yellow);
+    --lcars-tan: var(--kb-silver);
+    --lcars-peach: var(--kb-pink);
+    --lcars-lilac: var(--kb-magenta);
+    --lcars-mauve: var(--kb-magenta);
+    --lcars-blue: var(--kb-cyan);
+    --lcars-periwinkle: var(--kb-cyan);
+    --lcars-red: var(--kb-red);
+    --lcars-accent: var(--kb-cyan);
+    --lcars-accent-alt: var(--kb-yellow);
+    --lcars-alert: var(--kb-red);
+    --lcars-alert-soft: var(--kb-pink);
+    --lcars-alert-rgb: var(--kb-red-rgb);
+}
+
+/* ---------- Keyframes ---------- */
+
+@keyframes kb-rainbow-slide {
+    from { background-position: 0% 50%; }
+    to { background-position: 200% 50%; }
+}
+
+@keyframes kb-blink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+}
+
+@keyframes kb-twinkle {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+}
+
+@keyframes kb-marquee {
+    from { text-indent: 100%; }
+    to { text-indent: -160%; }
+}
+
+@keyframes kb-wobble {
+    0%, 100% { transform: rotate(-2deg) scale(1); }
+    50% { transform: rotate(2deg) scale(1.03); }
+}
+
+@keyframes kb-glow {
+    0%, 100% { text-shadow: 0 0 4px #fff, 0 0 10px #ff00ff, 0 0 20px #ff00ff, 3px 3px 0 #000; }
+    50% { text-shadow: 0 0 6px #fff, 0 0 16px #00ffff, 0 0 32px #00ffff, 3px 3px 0 #000; }
+}
+
+@keyframes kb-sparkle-drift {
+    from { background-position: 0 0, 40px 60px; }
+    to { background-position: 0 160px, 40px -170px; }
+}
+
+@keyframes kb-spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ---------- Page ---------- */
+
+/* LCARS shouts in uppercase; GeoCities shouts with exclamation marks instead. */
+body * {
+    text-transform: none !important;
+}
+
+html {
+    cursor: var(--kb-cursor);
+}
+
+body {
+    font-size: 16px;
+    background-color: var(--kb-space);
+    background-image: var(--kb-stars), var(--kb-stars-2);
+    background-attachment: fixed;
+    animation: kb-sparkle-drift 60s linear infinite;
+}
+
+a,
+button,
+select,
+.tab-button {
+    cursor: var(--kb-cursor);
+}
+
+::selection {
+    background: var(--kb-magenta);
+    color: var(--kb-yellow);
+}
+
+/* ---------- The big sparkly banner ---------- */
+
+body::before {
+    content: "\2728  Kitzy\2019s Kaboodle  \2728";
+    display: block;
+    box-sizing: border-box;
+    max-width: 1072px;
+    margin: 24px auto 0;
+    padding: 22px 16px 26px;
+    text-align: center;
+    font-family: 'Comic Sans MS', 'Comic Neue', cursive;
+    font-weight: 700;
+    font-style: italic;
+    font-size: clamp(34px, 7vw, 76px);
+    line-height: 1.1;
+    color: transparent;
+    background:
+        /* rainbow text, clipped to the glyphs */
+        var(--kb-rainbow) 0 50% / 200% 100% text,
+        /* glitter */
+        radial-gradient(circle, #fff 0 1px, transparent 2px) 0 0 / 22px 22px,
+        radial-gradient(circle, #ffff66 0 1px, transparent 2px) 11px 11px / 22px 22px,
+        linear-gradient(180deg, #2a0055, #000033 60%, #330044);
+    -webkit-background-clip: text, border-box, border-box, border-box;
+    background-clip: text, border-box, border-box, border-box;
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.6);
+    border: 6px ridge var(--kb-yellow);
+    outline: 3px dashed var(--kb-magenta);
+    outline-offset: 4px;
+    box-shadow: 0 0 24px #ff00ff, 0 0 48px rgba(0, 255, 255, 0.5), inset 0 0 30px rgba(255, 0, 255, 0.5);
+    filter: drop-shadow(3px 3px 0 #000);
+    animation:
+        kb-rainbow-slide 3s linear infinite,
+        kb-wobble 2.4s ease-in-out infinite;
+}
+
+/* Fake webring after everything */
+body::after {
+    content: "\00AB  Prev  |  \2605 The MacAdmins Webring \2605  |  Random  |  Next  \00BB";
+    display: block;
+    box-sizing: border-box;
+    max-width: 1072px;
+    margin: 0 auto 24px;
+    padding: 10px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--kb-yellow);
+    background: #000080;
+    border: 4px ridge var(--kb-silver);
+}
+
+/* ---------- Frame ---------- */
+
+.container {
+    max-width: 1120px;
+    gap: 16px;
+    padding-top: 20px;
+}
+
+.sidebar,
+.main-content {
+    border-radius: 0;
+    background: var(--kb-panel);
+}
+
+.sidebar {
+    flex-basis: 260px;
+    padding: 18px;
+    border: 6px ridge var(--kb-cyan);
+    overflow: visible;
+    text-align: center;
+}
+
+.sidebar::before {
+    content: "\2605 ~ My Kool Links ~ \2605";
+    position: static;
+    display: block;
+    height: auto;
+    margin: -18px -18px 16px;
+    padding: 4px 0;
+    background: #000080;
+    color: var(--kb-yellow);
+    font-weight: 700;
+    border-radius: 0;
+    border-bottom: 3px ridge var(--kb-silver);
+}
+
+.main-content {
+    border: 6px ridge var(--kb-magenta);
+    overflow: hidden;
+}
+
+/* Scrolling marquee at the top of the content */
+.main-content::before {
+    content: "\2605 Welcome 2 Kitzy\2019s Kaboodle!!! \2605 Thanx 4 stopping by!!! \2605 Don\2019t forget 2 sign my guestbook!!! \2605 Bookmark this page (CTRL+D)!!! \2605";
+    display: block;
+    overflow: hidden;
+    white-space: nowrap;
+    padding: 6px 0;
+    background: var(--kb-yellow);
+    color: #ff0000;
+    font-weight: 700;
+    font-size: 15px;
+    border-bottom: 3px solid #000;
+    animation: kb-marquee 18s linear infinite;
+}
+
+/* ---------- Sidebar ---------- */
+
+.avatar {
+    width: 150px;
+    height: 150px;
+    border-radius: 0;
+    border: 6px ridge var(--kb-yellow);
+    box-shadow: 0 0 0 3px #ff00ff, 0 0 18px #00ffff;
+}
+
+.avatar-link:hover .avatar {
+    animation: kb-spin 1s linear infinite;
+}
+
+.name {
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--kb-lime);
+    animation: kb-glow 2s ease-in-out infinite;
+}
+
+.name::after {
+    content: " NEW!";
+    font-size: 12px;
+    vertical-align: super;
+    color: #ff0000;
+    background: var(--kb-yellow);
+    padding: 0 3px;
+    margin-left: 4px;
+    text-shadow: none;
+    animation: kb-blink 1s step-end infinite;
+}
+
+.pronouns {
+    color: var(--kb-pink);
+    font-style: italic;
+}
+
+.profile-details,
+.social-links {
+    align-items: stretch;
+}
+
+.social-links::before {
+    content: "~*~ Find me on the Information Superhighway ~*~";
+    display: block;
+    color: var(--kb-cyan);
+    font-weight: 700;
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.social-links .detail-item {
+    --lcars-chip: var(--kb-silver);
+    border-radius: 0;
+    background: var(--kb-silver);
+    border: 3px outset var(--kb-silver-light);
+    font-family: var(--font-body);
+    letter-spacing: normal;
+    padding: 4px 10px;
+}
+
+.social-links .detail-item:hover {
+    border-style: inset;
+}
+
+.detail-icon.social-icon {
+    fill: #000080;
+}
+
+.detail-link {
+    color: #0000ee;
+    text-decoration: underline;
+    font-weight: 700;
+}
+
+.detail-link:visited {
+    color: #551a8b;
+}
+
+.sidebar-section-title {
+    color: var(--kb-yellow);
+    font-family: var(--font-display);
+}
+
+/* Hit counter + "best viewed in" badge, both pure CSS */
+.sidebar-footer {
+    border-top: 3px ridge var(--kb-silver);
+    align-items: center;
+    text-align: center;
+}
+
+.sidebar-footer::before {
+    content: "You are visitor #";
+    display: block;
+    color: var(--kb-text);
+    font-size: 13px;
+}
+
+.sidebar-footer::after {
+    content: "Best viewed in Netscape Navigator 4.0 at 800\00D7 600";
+    order: 3;
+    display: block;
+    margin-top: 10px;
+    padding: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #000;
+    background: var(--kb-silver);
+    border: 3px outset var(--kb-silver-light);
+}
+
+.theme-picker {
+    order: 1;
+    flex-direction: column;
+    gap: 4px;
+    margin: 8px 0 4px;
+}
+
+/* The odometer: digits on a black strip, split into cells by a repeating gradient */
+.theme-picker::before {
+    content: "0013370";
+    order: -1;
+    display: inline-block;
+    margin: 2px 0 8px;
+    padding: 2px 0 2px 5px;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: 9px !important;
+    color: var(--kb-lime);
+    text-shadow: 0 0 6px var(--kb-lime);
+    background: repeating-linear-gradient(90deg, #000 0 19px, #333 19px 21px);
+    border: 3px inset var(--kb-silver);
+}
+
+.sidebar-footer > a {
+    order: 2;
+}
+
+.theme-picker-label {
+    color: var(--kb-yellow);
+    font-family: var(--font-display);
+    font-weight: 700;
+}
+
+.theme-picker-label::after {
+    content: " \2193  pick a skin!";
+    color: var(--kb-pink);
+    font-weight: 400;
+}
+
+.theme-select {
+    background-color: var(--kb-silver);
+    color: #000;
+    border: 3px outset var(--kb-silver-light);
+    border-radius: 0;
+    font-family: var(--font-body);
+    font-size: 13px;
+    letter-spacing: normal;
+    background-image: linear-gradient(45deg, transparent 50%, #000 50%), linear-gradient(135deg, #000 50%, transparent 50%);
+}
+
+.theme-select:hover {
+    filter: none;
+    background-color: #d8d8d8;
+}
+
+.sidebar-footer a {
+    color: var(--kb-cyan);
+    font-family: var(--font-body);
+    letter-spacing: normal;
+    text-decoration: underline;
+}
+
+.sidebar-footer a:hover {
+    color: var(--kb-yellow);
+    background: #ff0000;
+}
+
+/* ---------- Navigation: Windows 98 buttons ---------- */
+
+.tab-navigation {
+    background: var(--kb-silver);
+    border-bottom: 3px ridge var(--kb-silver-light);
+    padding: 8px 12px;
+    gap: 6px;
+    justify-content: safe center;
+}
+
+.tab-button {
+    background: var(--kb-silver);
+    color: #000;
+    border: 3px outset var(--kb-silver-light);
+    border-radius: 0;
+    padding: 4px 14px;
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: normal;
+}
+
+.tab-button::before {
+    content: "\2605 ";
+    color: #ff0000;
+}
+
+.tab-button:hover {
+    filter: none;
+    background: var(--kb-yellow);
+    color: #ff0000;
+}
+
+.tab-button:active,
+.tab-button.active {
+    box-shadow: none;
+    border-style: inset;
+    background: #a0a0a0;
+    color: #000080;
+}
+
+.breadcrumb-nav {
+    background: #000080;
+    border-bottom: 3px ridge var(--kb-silver);
+    padding: 6px 20px;
+}
+
+.breadcrumb {
+    font-family: var(--font-body);
+    letter-spacing: normal;
+    color: var(--kb-silver);
+}
+
+.breadcrumb::before {
+    content: "\1F3E0  You are here: ";
+    margin-right: 6px;
+    color: var(--kb-yellow);
+}
+
+.breadcrumb-current {
+    color: var(--kb-lime);
+}
+
+.breadcrumb-link {
+    color: var(--kb-cyan);
+    text-decoration: underline;
+}
+
+/* ---------- Content ---------- */
+
+.tab-content {
+    padding: 20px 28px 32px;
+}
+
+/* Under construction stripe */
+.tab-content::before {
+    content: "\1F6A7  UNDER CONSTRUCTION  \1F6A7  pardon our dust!!!  \1F6A7";
+    display: block;
+    margin-bottom: 22px;
+    padding: 8px 12px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--kb-yellow);
+    background:
+        linear-gradient(#000, #000) center / min(440px, 86%) 70% no-repeat,
+        repeating-linear-gradient(-45deg, var(--kb-yellow) 0 18px, #000 18px 36px);
+    border: 3px solid #000;
+}
+
+.markdown-content {
+    font-family: var(--font-body);
+}
+
+.markdown-content h1,
+.markdown-content h2,
+.markdown-content h3,
+.markdown-content h4,
+.markdown-content h5,
+.markdown-content h6 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: normal;
+}
+
+/* WordArt */
+.markdown-content h1 {
+    font-size: 34px;
+    text-align: center;
+    color: transparent;
+    background: var(--kb-rainbow) 0 50% / 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    border-bottom: none;
+    filter: drop-shadow(2px 2px 0 #000) drop-shadow(0 0 6px rgba(255, 0, 255, 0.6));
+    animation: kb-rainbow-slide 4s linear infinite;
+}
+
+.markdown-content h2,
+.speaking-section h2 {
+    font-size: 26px;
+    color: var(--kb-yellow);
+    text-shadow: 2px 2px 0 #ff0000, 4px 4px 0 #000;
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.markdown-content h2::before,
+.markdown-content h2::after {
+    content: " \2728 ";
+    animation: kb-twinkle 1.2s ease-in-out infinite;
+}
+
+.markdown-content h3 {
+    font-size: 20px;
+    color: var(--kb-lime);
+    text-shadow: 0 0 6px rgba(0, 255, 0, 0.6);
+}
+
+.markdown-content h4 {
+    font-size: 17px;
+    color: var(--kb-pink);
+}
+
+.markdown-content p,
+.markdown-content li,
+.markdown-content td {
+    font-size: 17px;
+    line-height: 1.65;
+    color: var(--kb-text);
+}
+
+/* The classic animated-rainbow-bar divider */
+.markdown-content hr {
+    height: 6px;
+    border: none;
+    border-radius: 0;
+    background: var(--kb-rainbow) 0 50% / 200% 100%;
+    animation: kb-rainbow-slide 2s linear infinite;
+}
+
+.markdown-content a {
+    color: var(--kb-cyan);
+    text-decoration: underline;
+}
+
+.markdown-content a:visited {
+    color: var(--kb-pink);
+}
+
+.markdown-content a:hover {
+    color: #ff0000;
+    background: var(--kb-yellow);
+    text-decoration: underline wavy;
+}
+
+.markdown-content ul {
+    list-style-type: "\2605  ";
+}
+
+.markdown-content li::marker {
+    color: var(--kb-yellow);
+}
+
+.markdown-content code {
+    font-family: var(--font-mono);
+    color: var(--kb-lime);
+    background: #000;
+    border-radius: 0;
+}
+
+.markdown-content pre {
+    background: #000 !important;
+    border: 4px inset var(--kb-silver);
+    border-radius: 0;
+}
+
+.markdown-content pre code {
+    color: var(--kb-lime);
+    font-size: 14px;
+}
+
+.copy-button {
+    background: var(--kb-silver);
+    color: #000;
+    border: 3px outset var(--kb-silver-light);
+    border-radius: 0;
+    font-family: var(--font-body);
+    font-weight: 700;
+}
+
+.copy-button:hover {
+    filter: none;
+    background: var(--kb-yellow);
+}
+
+.markdown-content blockquote {
+    border-left: none;
+    border: 3px dashed var(--kb-pink);
+    background: rgba(255, 0, 255, 0.12);
+    font-style: italic;
+    color: var(--kb-text);
+}
+
+.markdown-content img {
+    border-radius: 0;
+    border: 5px ridge var(--kb-cyan);
+}
+
+.markdown-content table,
+.markdown-content th,
+.markdown-content td {
+    border: 2px outset var(--kb-silver);
+}
+
+.markdown-content th {
+    background: #000080;
+    color: var(--kb-yellow);
+}
+
+.heading-anchor:hover {
+    color: var(--kb-magenta);
+}
+
+/* ---------- Blog list ---------- */
+
+.blog-posts {
+    gap: 18px;
+}
+
+.blog-post-preview,
+.blog-post-preview:hover {
+    background: rgba(0, 0, 0, 0.55);
+    border: 4px ridge var(--kb-cyan);
+    border-radius: 0;
+    transform: none;
+}
+
+.blog-post-preview:nth-of-type(3n+2),
+.blog-post-preview:nth-of-type(3n+2):hover {
+    border-color: var(--kb-magenta);
+}
+
+.blog-post-preview:nth-of-type(3n+3),
+.blog-post-preview:nth-of-type(3n+3):hover {
+    border-color: var(--kb-lime);
+}
+
+.blog-post-preview:hover {
+    box-shadow: 0 0 16px var(--kb-magenta);
+}
+
+.blog-post-preview h3 a {
+    color: var(--kb-yellow);
+    text-decoration: underline;
+}
+
+.blog-post-preview h3 a:hover {
+    color: #ff0000;
+    background: var(--kb-yellow);
+}
+
+/* Blinking NEW! on the latest post */
+.blog-post-preview:first-of-type h3::after {
+    content: "NEW!";
+    display: inline-block;
+    margin-left: 10px;
+    padding: 0 5px;
+    font-size: 13px;
+    vertical-align: middle;
+    color: var(--kb-yellow);
+    background: #ff0000;
+    border: 2px outset #ff6666;
+    animation: kb-blink 0.8s step-end infinite;
+}
+
+.post-meta {
+    color: var(--kb-muted);
+    font-family: var(--font-body);
+}
+
+.post-tag,
+.post-tag:hover {
+    background: #000080;
+    color: var(--kb-cyan);
+    border: 2px outset var(--kb-silver);
+    border-radius: 0;
+    font-family: var(--font-body);
+}
+
+.post-tag:hover {
+    color: var(--kb-yellow);
+}
+
+.post-updated a {
+    color: var(--kb-cyan);
+}
+
+.load-more-button,
+.exclude-button {
+    background: var(--kb-silver) !important; /* blog.md sets an inline background */
+    color: #000 !important;
+    border: 3px outset var(--kb-silver-light) !important;
+    border-radius: 0 !important;
+    font-family: var(--font-body);
+    font-weight: 700;
+}
+
+.load-more-button:hover,
+.exclude-button:hover {
+    filter: none;
+    background: var(--kb-yellow) !important;
+}
+
+.load-more-button:active,
+.exclude-button:active {
+    border-style: inset !important;
+}
+
+.post-nav {
+    border-top: 3px ridge var(--kb-silver);
+}
+
+.post-nav-link {
+    border-radius: 0;
+    background: var(--kb-silver);
+    color: #000;
+    border: 3px outset var(--kb-silver-light);
+}
+
+.post-nav-link:hover {
+    background: var(--kb-yellow);
+}
+
+.post-nav-label,
+.post-nav-arrow {
+    color: #000080;
+}
+
+/* ---------- Cards: projects, talks, stats ---------- */
+
+.project-card,
+.pinned-repo,
+.featured-project,
+.speaking-item,
+.speaking-placeholder,
+.stat-card,
+.github-section,
+.exclude-status,
+.error,
+.external-content-error,
+.readme-error {
+    border-radius: 0;
+    border: 4px ridge var(--kb-cyan);
+    background: rgba(0, 0, 0, 0.55);
+}
+
+.speaking-item:nth-of-type(2n),
+.project-card:nth-of-type(2n) {
+    border-color: var(--kb-magenta);
+}
+
+.project-visibility,
+.repo-visibility,
+.speaking-venue,
+.topic-tag,
+.speaking-type,
+.upcoming-badge,
+.sidebar-language-tag,
+.sidebar-org-icon {
+    border-radius: 0;
+    background: #000080;
+    color: var(--kb-cyan);
+    border: 2px outset var(--kb-silver);
+    font-family: var(--font-body);
+}
+
+.upcoming-badge {
+    background: #ff0000;
+    color: var(--kb-yellow);
+    animation: kb-blink 1s step-end infinite;
+}
+
+.project-name,
+.repo-name,
+.speaking-title a {
+    color: var(--kb-yellow);
+    text-decoration: underline;
+}
+
+.project-name:hover,
+.repo-name:hover,
+.speaking-title a:hover {
+    color: #ff0000;
+    background: var(--kb-yellow);
+}
+
+.speaking-thumbnail,
+.speaking-thumbnail img {
+    border-radius: 0;
+}
+
+.stat-number {
+    color: var(--kb-lime);
+    font-family: var(--font-mono);
+    text-shadow: 0 0 6px var(--kb-lime);
+}
+
+/* ---------- Misc ---------- */
+
+::-webkit-scrollbar-track {
+    background: var(--kb-silver);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--kb-silver);
+    border: 2px outset var(--kb-silver-light);
+    border-radius: 0;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #d8d8d8;
+}
+
+@media (max-width: 768px) {
+    body::before {
+        margin: 12px 12px 0;
+    }
+
+    body::after {
+        margin: 0 12px 16px;
+        font-size: 12px;
+    }
+
+    .sidebar,
+    .main-content {
+        border-radius: 0;
+    }
+
+    .tab-content {
+        padding: 16px;
+    }
+}
+
+/* Visitors who asked for less motion get a still (but still very kitsch) page */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after,
+    body::before,
+    body::after {
+        animation: none !important;
+    }
+}
