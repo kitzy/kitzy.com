@@ -117,15 +117,17 @@ body::before {
 }
 
 body::after {
-    content: "About | FAQ | Terms | Privacy | Safety Tips | Contact KitzySpace | Promote! | Advertise\A\00A9 2003\2013 2006 KitzySpace.com. All Rights Reserved.";
+    content: "About | FAQ | Terms | Privacy | Safety Tips | Contact Kitzy | Promote! | Advertise\A\00A9 2003\2013 2006 kitzy.com. All Rights Reserved.";
     white-space: pre-line;
     display: block;
     padding: 14px 24px 22px;
     text-align: center;
+    margin-top: 16px;
     font-size: 11px;
     line-height: 1.8;
     color: #ffffff;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+    background: var(--ks-navy);
+    border-top: 1px solid #001a66;
 }
 
 /* ---------- Frame ---------- */
