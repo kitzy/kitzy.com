@@ -89,6 +89,8 @@ social:
 # styles.css (LCARS) always loads as the base. A theme with a `stylesheet`
 # layers its overrides on top; `fonts` is an optional Google Fonts URL.
 # The visitor's choice is stored in localStorage under "kitzy-theme".
+# `renamed_from` lists a theme's old ids: saved choices and ?theme= links
+# using them are sent to the new id.
 themes:
   default: man
   options:
@@ -102,13 +104,15 @@ themes:
       name: "System 7"
       stylesheet: "/assets/css/themes/system7.css"
       fonts: "https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&display=swap"
-    - id: kaboodle
-      name: "Kitzy's Kaboodle"
-      stylesheet: "/assets/css/themes/kaboodle.css"
+    - id: geocities
+      name: "GeoCities"
+      stylesheet: "/assets/css/themes/geocities.css"
+      renamed_from: ["kaboodle"]
       fonts: "https://fonts.googleapis.com/css2?family=Comic+Neue:ital,wght@0,400;0,700;1,400;1,700&display=swap"
-    - id: kitzyspace
-      name: "KitzySpace"
-      stylesheet: "/assets/css/themes/kitzyspace.css"
+    - id: myspace
+      name: "Myspace"
+      stylesheet: "/assets/css/themes/myspace.css"
+      renamed_from: ["kitzyspace"]
 
 # Site navigation
 navigation:

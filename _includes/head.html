@@ -127,20 +127,29 @@
   (function () {
     var config = {{ site.themes | jsonify }};
     var themes = {};
-    config.options.forEach(function (t) { themes[t.id] = t; });
+    var renamed = {};
+    config.options.forEach(function (t) {
+      themes[t.id] = t;
+      (t.renamed_from || []).forEach(function (old) { renamed[old] = t.id; });
+    });
+    // Map a theme's old id to its current one
+    function resolve(name) { return renamed[name] || name; }
     var id = config.default;
     try {
       var saved = localStorage.getItem('kitzy-theme');
-      if (saved && themes[saved]) id = saved;
+      if (saved && themes[resolve(saved)]) {
+        id = resolve(saved);
+        if (id !== saved) localStorage.setItem('kitzy-theme', id);
+      }
     } catch (e) {}
-    // A shared link like ?theme=kaboodle picks the theme and saves it, as if chosen in the sidebar.
+    // A shared link like ?theme=geocities picks the theme and saves it, as if chosen in the sidebar.
     // The parameter is then removed from the address bar, so a reload never undoes a later sidebar choice.
     try {
       var params = new URLSearchParams(location.search);
       var linked = params.get('theme');
       if (linked !== null) {
-        if (themes[linked]) {
-          id = linked;
+        if (themes[resolve(linked)]) {
+          id = resolve(linked);
           try { localStorage.setItem('kitzy-theme', id); } catch (e) {}
         }
         params.delete('theme');
