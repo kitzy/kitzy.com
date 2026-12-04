@@ -33,7 +33,7 @@ This site doesn't set any cookies of its own. GitHub and Cloudflare may set thei
 
 The site does use your browser's local storage for two settings, and neither one leaves your device:
 
-- **Theme:** if you pick a theme from the sidebar, it's saved as `kitzy-theme` so it sticks between visits.
+- **Theme:** if you pick a theme from the sidebar, or open a link that sets one (like `?theme=lcars`), it's saved as `kitzy-theme` so it sticks between visits.
 - **Analytics opt-out:** if you [opt out of analytics]({{ '/plausible-exclude/' | relative_url }}), that choice is saved as `plausible_ignore`.
 
 You can clear either by clearing this site's data in your browser.
