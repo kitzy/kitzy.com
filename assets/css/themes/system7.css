@@ -1,0 +1,820 @@
+/* =========================================================
+   System 7 theme
+   The site as a black-and-white Macintosh desktop, circa 1991:
+   a dithered grey desktop, a menu bar, and the sidebar and
+   content as windows with pinstriped title bars. Layered on top
+   of styles.css (LCARS): it remaps the --lcars-* palette onto
+   1-bit black and white, then redraws the chrome.
+   An homage drawn in CSS, with no Apple artwork.
+   ========================================================= */
+
+:root {
+    color-scheme: light;
+
+    --s7-black: #000000;
+    --s7-white: #ffffff;
+    --s7-grey: #bbbbbb;
+    --s7-grey-dark: #777777;
+    --s7-text: #000000;
+
+    --font-display: 'ChicagoFLF', 'Chicago', 'Charcoal', 'Pixelify Sans', 'Geneva', sans-serif;
+    --font-body: 'Geneva', 'Verdana', 'DejaVu Sans', sans-serif;
+    --font-mono: 'Monaco', 'Menlo', 'Courier New', monospace;
+
+    /* The 50% grey dither of the desktop, two pixels at a time */
+    --s7-dither: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2' height='2' shape-rendering='crispEdges'%3E%3Crect width='2' height='2' fill='%23fff'/%3E%3Crect width='1' height='1'/%3E%3Crect x='1' y='1' width='1' height='1'/%3E%3C/svg%3E") 0 0 / 2px 2px;
+    /* A gentler dither for scrollbar tracks and disabled things */
+    --s7-dither-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2' height='2' shape-rendering='crispEdges'%3E%3Crect width='2' height='2' fill='%23fff'/%3E%3Crect width='1' height='1' fill='%23999'/%3E%3Crect x='1' y='1' width='1' height='1' fill='%23999'/%3E%3C/svg%3E") 0 0 / 2px 2px;
+    /* Title-bar pinstripes: one black line every other pixel */
+    --s7-stripes: repeating-linear-gradient(180deg, #000 0 1px, #fff 1px 2px);
+
+    --s7-cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='22' shape-rendering='crispEdges'%3E%3Cpath d='M1 1v16l4-4 3 7 3-1-3-7h6z' fill='%23fff' stroke='%23000'/%3E%3C/svg%3E") 1 1, auto;
+}
+
+/* Remap the LCARS palette onto 1-bit black and white */
+:root {
+    --lcars-black: var(--s7-white);
+    --lcars-panel: var(--s7-white);
+    --lcars-panel-alt: var(--s7-white);
+    --lcars-code-bg: var(--s7-white);
+    --lcars-chip-bg: var(--s7-white);
+    --lcars-border: var(--s7-black);
+    --lcars-border-strong: var(--s7-black);
+    --lcars-text: var(--s7-text);
+    --lcars-muted: #333333;
+    --lcars-muted-2: #555555;
+    --lcars-heading: var(--s7-black);
+    --lcars-orange: var(--s7-black);
+    --lcars-gold: var(--s7-black);
+    --lcars-tan: var(--s7-white);
+    --lcars-peach: var(--s7-black);
+    --lcars-lilac: var(--s7-black);
+    --lcars-mauve: var(--s7-black);
+    --lcars-blue: var(--s7-black);
+    --lcars-periwinkle: var(--s7-black);
+    --lcars-red: var(--s7-black);
+    --lcars-accent: var(--s7-black);
+    --lcars-accent-alt: var(--s7-black);
+    --lcars-alert: var(--s7-black);
+    --lcars-alert-soft: var(--s7-black);
+    --lcars-alert-rgb: 0, 0, 0;
+}
+
+/* System 7 did its shouting in bold, never in capitals */
+body * {
+    text-transform: none !important;
+    letter-spacing: normal !important;
+}
+
+html,
+a,
+button,
+select,
+.tab-button {
+    cursor: var(--s7-cursor);
+}
+
+body {
+    font-family: var(--font-body);
+    font-size: 14px;
+    color: var(--s7-text);
+    background: var(--s7-dither);
+    background-attachment: fixed;
+    padding-top: 22px;
+    -webkit-font-smoothing: none;
+}
+
+::selection {
+    background: #000;
+    color: #fff;
+}
+
+/* ---------- Menu bar ---------- */
+
+body::before {
+    content: "\25C6\00A0\00A0\00A0\00A0 File \00A0\00A0\00A0 Edit \00A0\00A0\00A0 View \00A0\00A0\00A0 Label \00A0\00A0\00A0 Special";
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    height: 22px;
+    padding: 0 14px;
+    line-height: 21px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    background: #fff;
+    border-bottom: 1px solid #000;
+}
+
+/* The application menu sits at the right end of the bar */
+body::after {
+    content: "\25A3  kitzy.com";
+    position: fixed;
+    top: 0;
+    right: 14px;
+    z-index: 101;
+    height: 21px;
+    line-height: 21px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 14px;
+    background: #fff;
+}
+
+/* ---------- Windows ---------- */
+
+.container {
+    max-width: 1120px;
+    gap: 22px;
+    padding-top: 28px;
+}
+
+.sidebar,
+.main-content {
+    background: #fff;
+    border: 1px solid #000;
+    border-radius: 0;
+    box-shadow: 1px 1px 0 #000;
+    overflow: visible;
+}
+
+.sidebar {
+    flex-basis: 260px;
+    padding: 0;
+    top: 40px;
+}
+
+/* Title bar: pinstripes with the close box on the left and the name in a white gap */
+.sidebar::before,
+.main-content::before {
+    position: static;
+    display: block;
+    height: 20px;
+    margin: 0;
+    padding: 0 8px;
+    line-height: 19px;
+    text-align: center;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    border-radius: 0;
+    border-bottom: 1px solid #000;
+}
+
+.sidebar::before {
+    content: "\00A0 About Kitzy \00A0";
+}
+
+.main-content::before {
+    content: "\00A0 kitzy.com \00A0";
+}
+
+/* Put the title in its own white gap: the stripes show either side of the text */
+.sidebar::before,
+.main-content::before {
+    background:
+        linear-gradient(#fff, #fff) 8px 50% / 13px 11px no-repeat,
+        linear-gradient(#000, #000) 7px 50% / 15px 13px no-repeat,
+        linear-gradient(#fff, #fff) calc(100% - 8px) 50% / 13px 11px no-repeat,
+        linear-gradient(#000, #000) calc(100% - 7px) 50% / 15px 13px no-repeat,
+        linear-gradient(90deg, transparent calc(50% - 70px), #fff calc(50% - 70px) calc(50% + 70px), transparent calc(50% + 70px)) 0 0 / 100% 100% no-repeat,
+        linear-gradient(90deg, #fff 0 3px, transparent 3px calc(100% - 3px), #fff calc(100% - 3px)) 0 0 / 100% 100% no-repeat,
+        var(--s7-stripes) 0 4px / 100% 12px no-repeat,
+        #fff;
+}
+
+.main-content {
+    overflow: hidden;
+}
+
+/* ---------- Sidebar ---------- */
+
+.profile-section {
+    padding: 16px 16px 0;
+    margin-top: 0;
+    text-align: center;
+}
+
+.avatar {
+    width: 128px;
+    height: 128px;
+    border-radius: 0;
+    border: 1px solid #000;
+    box-shadow: 1px 1px 0 #000;
+    /* 1-bit-ish: grey, hard contrast */
+    filter: grayscale(1) contrast(1.35);
+}
+
+.avatar-link:hover {
+    opacity: 1;
+}
+
+.avatar-link:hover .avatar {
+    filter: grayscale(1) contrast(1.35) invert(1);
+}
+
+.name {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 700;
+    color: #000;
+}
+
+.pronouns {
+    color: #333;
+    font-size: 13px;
+}
+
+/* Social links as a Finder list view */
+.social-links {
+    gap: 0;
+    border: 1px solid #000;
+    text-align: left;
+    padding-top: 0;
+}
+
+.social-links::before {
+    content: "Name";
+    display: block;
+    padding: 2px 8px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 12px;
+    border-bottom: 1px solid #000;
+}
+
+.social-links .detail-item {
+    --lcars-chip: #fff;
+    background: #fff;
+    border-radius: 0;
+    padding: 3px 8px;
+    font-family: var(--font-body);
+    font-size: 13px;
+}
+
+.social-links .detail-item:hover {
+    background: #000;
+}
+
+.social-links .detail-item:hover .detail-link {
+    color: #fff;
+}
+
+.social-links .detail-item:hover .detail-icon.social-icon {
+    fill: #fff;
+}
+
+.detail-icon.social-icon {
+    fill: #000;
+}
+
+.detail-link {
+    color: #000;
+    font-weight: 400;
+}
+
+.detail-link:hover {
+    text-decoration: none;
+}
+
+.sidebar-section-title {
+    font-family: var(--font-display);
+    color: #000;
+}
+
+/* ---------- Sidebar footer ---------- */
+
+.sidebar-footer {
+    margin: 16px 0 0;
+    padding: 12px 16px 16px;
+    border-top: 1px solid #000;
+}
+
+.theme-picker {
+    gap: 8px;
+}
+
+.theme-picker-label {
+    color: #000;
+    font-family: var(--font-display);
+    font-weight: 700;
+}
+
+/* A pop-up menu */
+.theme-select {
+    background-color: #fff;
+    color: #000;
+    border: 1px solid #000;
+    border-radius: 0;
+    box-shadow: 1px 1px 0 #000;
+    padding: 2px 26px 2px 8px;
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 400;
+    background-image: linear-gradient(45deg, transparent 50%, #000 50%), linear-gradient(135deg, #000 50%, transparent 50%);
+}
+
+.theme-select:hover {
+    filter: none;
+}
+
+.theme-select:focus-visible {
+    outline: 2px solid #000;
+}
+
+.sidebar-footer a {
+    color: #000;
+    font-family: var(--font-body);
+    text-decoration: underline;
+}
+
+.sidebar-footer a:hover {
+    background: #000;
+    color: #fff;
+    text-decoration: none;
+}
+
+/* ---------- Navigation: push buttons ---------- */
+
+.tab-navigation {
+    background: #fff;
+    border-bottom: 1px solid #000;
+    padding: 10px 14px;
+    gap: 10px;
+}
+
+.tab-button {
+    background: #fff;
+    color: #000;
+    border: 1px solid #000;
+    border-radius: 7px;
+    padding: 3px 16px;
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 700;
+    box-shadow: none;
+}
+
+.tab-button:hover {
+    filter: none;
+}
+
+/* Pressed: inverted */
+.tab-button:active,
+.tab-button.active {
+    background: #000;
+    color: #fff;
+    box-shadow: none;
+}
+
+/* The Finder's info bar: path on the left, disk space on the right */
+.breadcrumb-nav {
+    background: #fff;
+    border-bottom: 3px double #000;
+    padding: 4px 16px;
+}
+
+.breadcrumb {
+    font-family: var(--font-body);
+    font-size: 12px;
+    color: #000;
+}
+
+.breadcrumb-current {
+    color: #000;
+    font-weight: 400;
+}
+
+.breadcrumb-link {
+    color: #000;
+    text-decoration: underline;
+}
+
+.breadcrumb-separator {
+    color: #000;
+}
+
+.breadcrumb-nav::after {
+    content: "\221E MB available";
+    font-size: 12px;
+    margin-left: 16px;
+    white-space: nowrap;
+}
+
+/* ---------- Content ---------- */
+
+.tab-content {
+    padding: 24px 30px 34px;
+}
+
+.markdown-content {
+    color: #000;
+}
+
+.markdown-content h1,
+.markdown-content h2,
+.markdown-content h3,
+.markdown-content h4,
+.markdown-content h5,
+.markdown-content h6 {
+    font-family: var(--font-display);
+    color: #000;
+    font-weight: 700;
+}
+
+.markdown-content h1 {
+    font-size: 28px;
+    border-bottom: 2px solid #000;
+    padding-bottom: 6px;
+}
+
+.markdown-content h2,
+.speaking-section h2 {
+    font-size: 21px;
+    color: #000;
+    border-bottom: 1px solid #000;
+    padding-bottom: 4px;
+}
+
+.markdown-content h3 {
+    font-size: 17px;
+}
+
+.markdown-content h4 {
+    font-size: 15px;
+    text-decoration: underline;
+}
+
+.markdown-content p,
+.markdown-content li,
+.markdown-content td {
+    font-size: 16px;
+    line-height: 1.65;
+    color: #000;
+}
+
+.markdown-content hr {
+    height: 4px;
+    border: none;
+    border-radius: 0;
+    background: var(--s7-dither);
+}
+
+.markdown-content a {
+    color: #000;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.markdown-content a:hover {
+    background: #000;
+    color: #fff;
+    text-decoration: none;
+}
+
+.markdown-content li::marker {
+    color: #000;
+}
+
+.markdown-content ul {
+    list-style-type: "\25C6  ";
+}
+
+.markdown-content code {
+    font-family: var(--font-mono);
+    color: #000;
+    background: #fff;
+    border: 1px solid #000;
+    border-radius: 0;
+    padding: 0 3px;
+}
+
+/* Code blocks as a SimpleText window */
+.markdown-content pre {
+    background: #fff !important;
+    border: 1px solid #000;
+    border-radius: 0;
+    box-shadow: 2px 2px 0 #000;
+}
+
+.markdown-content pre code {
+    border: none;
+    padding: 0;
+    font-size: 13px;
+}
+
+.copy-button {
+    background: #fff;
+    color: #000;
+    border: 1px solid #000;
+    border-radius: 6px;
+    font-family: var(--font-display);
+    font-weight: 700;
+}
+
+.copy-button:hover {
+    filter: none;
+}
+
+.copy-button:active {
+    background: #000;
+    color: #fff;
+}
+
+/* Blockquotes as an alert box */
+.markdown-content blockquote {
+    border: 2px solid #000;
+    outline: 1px solid #000;
+    outline-offset: 3px;
+    margin: 20px 4px;
+    padding: 12px 16px;
+    background: #fff;
+    color: #000;
+    font-style: normal;
+}
+
+.markdown-content img {
+    border: 1px solid #000;
+    border-radius: 0;
+    box-shadow: 1px 1px 0 #000;
+}
+
+.markdown-content table,
+.markdown-content th,
+.markdown-content td {
+    border: 1px solid #000;
+}
+
+.markdown-content th {
+    background: #fff;
+    font-family: var(--font-display);
+}
+
+.heading-anchor {
+    color: #000;
+}
+
+.heading-anchor:hover {
+    color: #000;
+}
+
+/* ---------- Blog list: Finder-ish document windows ---------- */
+
+.blog-posts {
+    gap: 18px;
+}
+
+.blog-post-preview,
+.blog-post-preview:hover {
+    background: #fff;
+    border: 1px solid #000;
+    border-radius: 0;
+    box-shadow: 1px 1px 0 #000;
+    transform: none;
+    padding: 0 16px 14px;
+}
+
+.blog-post-preview:hover {
+    box-shadow: 2px 2px 0 #000;
+}
+
+/* Each post gets a tiny pinstriped title bar */
+.blog-post-preview::before {
+    content: "";
+    display: block;
+    height: 12px;
+    margin: 0 -16px 12px;
+    border-bottom: 1px solid #000;
+    background: var(--s7-stripes) 0 2px / 100% 8px no-repeat, #fff;
+}
+
+.blog-post-preview h3 {
+    font-family: var(--font-display);
+}
+
+.blog-post-preview h3 a {
+    color: #000;
+    text-decoration: none;
+}
+
+.blog-post-preview h3 a:hover {
+    background: #000;
+    color: #fff;
+}
+
+.post-meta {
+    color: #333;
+    filter: grayscale(1);
+    font-family: var(--font-body);
+    font-size: 12px;
+}
+
+.post-meta-separator {
+    color: #000;
+}
+
+.tag-icon {
+    display: none;
+}
+
+.post-tag,
+.post-tag:hover {
+    background: #fff;
+    color: #000;
+    border: 1px solid #000;
+    border-radius: 0;
+    font-family: var(--font-body);
+    font-size: 12px;
+}
+
+.post-tag:hover {
+    background: #000;
+    color: #fff;
+}
+
+.post-updated a {
+    color: #000;
+}
+
+/* Default buttons get the thick System 7 ring */
+.load-more-button,
+.exclude-button {
+    background: #fff !important; /* blog.md sets an inline background */
+    color: #000 !important;
+    border: 1px solid #000 !important;
+    border-radius: 7px !important;
+    box-shadow: 0 0 0 2px #fff, 0 0 0 5px #000;
+    margin: 6px;
+    font-family: var(--font-display);
+    font-weight: 700;
+}
+
+.load-more-button:hover,
+.exclude-button:hover {
+    filter: none;
+}
+
+.load-more-button:active,
+.exclude-button:active {
+    background: #000 !important;
+    color: #fff !important;
+}
+
+.post-nav {
+    border-top: 1px solid #000;
+}
+
+.post-nav-link {
+    background: #fff;
+    color: #000;
+    border: 1px solid #000;
+    border-radius: 7px;
+}
+
+.post-nav-link:hover {
+    background: #000;
+    color: #fff;
+}
+
+.post-nav-link:hover .post-nav-label,
+.post-nav-link:hover .post-nav-arrow {
+    color: #fff;
+}
+
+.post-nav-label,
+.post-nav-arrow {
+    color: #000;
+}
+
+/* ---------- Cards: projects, talks, stats ---------- */
+
+.project-card,
+.pinned-repo,
+.featured-project,
+.speaking-item,
+.speaking-placeholder,
+.stat-card,
+.github-section,
+.exclude-status,
+.error,
+.external-content-error,
+.readme-error {
+    background: #fff;
+    border: 1px solid #000;
+    border-radius: 0;
+    box-shadow: 1px 1px 0 #000;
+}
+
+.project-card:hover,
+.speaking-item:hover,
+.stat-card:hover {
+    transform: none;
+    box-shadow: 2px 2px 0 #000;
+    border-color: #000;
+}
+
+.speaking-item.upcoming {
+    border-left-width: 1px;
+    box-shadow: 1px 1px 0 #000, inset 4px 0 0 #000;
+}
+
+.project-visibility,
+.repo-visibility,
+.speaking-venue,
+.topic-tag,
+.speaking-type,
+.upcoming-badge,
+.sidebar-language-tag,
+.sidebar-org-icon {
+    background: #fff;
+    color: #000;
+    border: 1px solid #000;
+    border-radius: 0;
+    font-family: var(--font-body);
+}
+
+.upcoming-badge {
+    background: #000;
+    color: #fff;
+}
+
+.project-name,
+.repo-name,
+.speaking-title a {
+    color: #000;
+    font-family: var(--font-display);
+    text-decoration: none;
+}
+
+.project-name:hover,
+.repo-name:hover,
+.speaking-title a:hover {
+    background: #000;
+    color: #fff;
+}
+
+.speaking-thumbnail,
+.speaking-thumbnail img {
+    border-radius: 0;
+}
+
+.speaking-thumbnail img {
+    filter: grayscale(1) contrast(1.2);
+}
+
+.stat-number {
+    color: #000;
+    font-family: var(--font-display);
+}
+
+.language-color {
+    filter: grayscale(1);
+    border: 1px solid #000;
+}
+
+/* ---------- Scrollbars: dithered track, white thumb ---------- */
+
+::-webkit-scrollbar-track {
+    background: var(--s7-dither-light);
+    border-left: 1px solid #000;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #fff;
+    border: 1px solid #000;
+    border-radius: 0;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #fff;
+}
+
+@media (max-width: 768px) {
+    body::before {
+        content: "\25C6\00A0\00A0\00A0 File \00A0\00A0 Edit \00A0\00A0 View";
+    }
+
+    .sidebar {
+        top: 0;
+    }
+
+    .sidebar,
+    .main-content {
+        border-radius: 0;
+    }
+
+    .tab-navigation {
+        justify-content: safe center;
+    }
+
+    .tab-content {
+        padding: 18px 16px;
+    }
+}
