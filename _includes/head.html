@@ -133,6 +133,21 @@
       var saved = localStorage.getItem('kitzy-theme');
       if (saved && themes[saved]) id = saved;
     } catch (e) {}
+    // A shared link like ?theme=kaboodle picks the theme and saves it, as if chosen in the sidebar.
+    // The parameter is then removed from the address bar, so a reload never undoes a later sidebar choice.
+    try {
+      var params = new URLSearchParams(location.search);
+      var linked = params.get('theme');
+      if (linked !== null) {
+        if (themes[linked]) {
+          id = linked;
+          try { localStorage.setItem('kitzy-theme', id); } catch (e) {}
+        }
+        params.delete('theme');
+        var query = params.toString();
+        history.replaceState(history.state, '', location.pathname + (query ? '?' + query : '') + location.hash);
+      }
+    } catch (e) {}
     window.kitzyThemes = { config: config, byId: themes, current: id };
     document.documentElement.setAttribute('data-theme', id);
     var t = themes[id];
