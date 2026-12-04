@@ -102,13 +102,13 @@ themes:
       name: "System 7"
       stylesheet: "/assets/css/themes/system7.css"
       fonts: "https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&display=swap"
-    - id: kaboodle
-      name: "Kitzy's Kaboodle"
-      stylesheet: "/assets/css/themes/kaboodle.css"
+    - id: geocities
+      name: "GeoCities"
+      stylesheet: "/assets/css/themes/geocities.css"
       fonts: "https://fonts.googleapis.com/css2?family=Comic+Neue:ital,wght@0,400;0,700;1,400;1,700&display=swap"
-    - id: kitzyspace
-      name: "KitzySpace"
-      stylesheet: "/assets/css/themes/kitzyspace.css"
+    - id: myspace
+      name: "Myspace"
+      stylesheet: "/assets/css/themes/myspace.css"
 
 # Site navigation
 navigation:

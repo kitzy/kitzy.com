@@ -133,7 +133,7 @@
       var saved = localStorage.getItem('kitzy-theme');
       if (saved && themes[saved]) id = saved;
     } catch (e) {}
-    // A shared link like ?theme=kaboodle picks the theme and saves it, as if chosen in the sidebar.
+    // A shared link like ?theme=geocities picks the theme and saves it, as if chosen in the sidebar.
     // The parameter is then removed from the address bar, so a reload never undoes a later sidebar choice.
     try {
       var params = new URLSearchParams(location.search);
