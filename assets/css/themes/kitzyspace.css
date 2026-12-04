@@ -1,0 +1,838 @@
+/* =========================================================
+   KitzySpace theme
+   The site as a 2006 social network profile: the stock blue and
+   orange profile boxes, customized the way everyone customized
+   them, with a glitter background, a Top 8 and a music player
+   that never stops. Layered on top of styles.css (LCARS): it
+   remaps the --lcars-* palette, then redraws the chrome.
+   All motion is switched off under prefers-reduced-motion.
+   ========================================================= */
+
+:root {
+    color-scheme: light;
+
+    --ks-navy: #003399;
+    --ks-blue: #6698cb;
+    --ks-blue-light: #d5e8fb;
+    --ks-orange: #ff6600;
+    --ks-orange-light: #ffcc99;
+    --ks-pink: #ff3399;
+    --ks-pink-light: #ffd6eb;
+    --ks-text: #222222;
+    --ks-muted: #666666;
+    --ks-online: #33aa00;
+
+    --font-display: Verdana, Tahoma, 'DejaVu Sans', Arial, sans-serif;
+    --font-body: Verdana, Tahoma, 'DejaVu Sans', Arial, sans-serif;
+    --font-mono: 'Courier New', Courier, monospace;
+
+    /* Glitter tile: hearts and sparkles on hot pink */
+    --ks-glitter: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Crect width='120' height='120' fill='%23ff66b3'/%3E%3Cg fill='%23ffd6eb'%3E%3Cpath d='M30 38c-6-6-14 2-8 9l8 8 8-8c6-7-2-15-8-9z'/%3E%3Cpath d='M90 98c-6-6-14 2-8 9l8 8 8-8c6-7-2-15-8-9z'/%3E%3C/g%3E%3Cg fill='%23fff'%3E%3Cpath d='M88 20l2 6 6 2-6 2-2 6-2-6-6-2 6-2z'/%3E%3Cpath d='M24 90l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z'/%3E%3Ccircle cx='60' cy='60' r='1.5'/%3E%3Ccircle cx='110' cy='60' r='1'/%3E%3Ccircle cx='8' cy='12' r='1'/%3E%3Ccircle cx='55' cy='110' r='1'/%3E%3C/g%3E%3C/svg%3E");
+    --ks-glitter-2: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='70' height='70'%3E%3Cg fill='%23fff' opacity='.8'%3E%3Ccircle cx='15' cy='20' r='1'/%3E%3Ccircle cx='50' cy='45' r='1.2'/%3E%3Ccircle cx='35' cy='65' r='.8'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Remap the LCARS palette onto the profile palette */
+:root {
+    --lcars-black: #ffffff;
+    --lcars-panel: #ffffff;
+    --lcars-panel-alt: var(--ks-blue-light);
+    --lcars-code-bg: #f4f4f4;
+    --lcars-chip-bg: var(--ks-blue-light);
+    --lcars-border: var(--ks-blue);
+    --lcars-border-strong: var(--ks-navy);
+    --lcars-text: var(--ks-text);
+    --lcars-muted: var(--ks-muted);
+    --lcars-muted-2: #888888;
+    --lcars-heading: var(--ks-orange);
+    --lcars-orange: var(--ks-orange);
+    --lcars-gold: var(--ks-orange);
+    --lcars-tan: var(--ks-orange-light);
+    --lcars-peach: var(--ks-orange-light);
+    --lcars-lilac: var(--ks-pink);
+    --lcars-mauve: var(--ks-pink);
+    --lcars-blue: var(--ks-navy);
+    --lcars-periwinkle: var(--ks-blue);
+    --lcars-red: #cc0000;
+    --lcars-accent: var(--ks-navy);
+    --lcars-accent-alt: var(--ks-orange);
+    --lcars-alert: #cc0000;
+    --lcars-alert-soft: var(--ks-pink);
+    --lcars-alert-rgb: 204, 0, 0;
+}
+
+/* ---------- Keyframes ---------- */
+
+@keyframes ks-glitter-text {
+    from { background-position: 0% 50%; }
+    to { background-position: 200% 50%; }
+}
+
+@keyframes ks-twinkle {
+    from { background-position: 0 0, 0 0; }
+    to { background-position: 0 0, 70px 70px; }
+}
+
+@keyframes ks-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+}
+
+/* ---------- Page ---------- */
+
+body * {
+    text-transform: none !important;
+    letter-spacing: normal !important;
+}
+
+body {
+    font-family: var(--font-body);
+    font-size: 13px;
+    color: var(--ks-text);
+    background-color: #ff66b3;
+    background-image: var(--ks-glitter), var(--ks-glitter-2);
+    background-attachment: fixed;
+    animation: ks-twinkle 4s steps(4) infinite;
+}
+
+::selection {
+    background: var(--ks-pink);
+    color: #fff;
+}
+
+/* ---------- Site header ---------- */
+
+body::before {
+    content: "kitzy.com\00A0\00A0\00A0 a place for friends who manage Macs";
+    display: block;
+    padding: 14px max(24px, calc((100% - 1072px) / 2));
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: #ffffff;
+    background: var(--ks-navy);
+    border-bottom: 1px solid #001a66;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+body::after {
+    content: "About | FAQ | Terms | Privacy | Safety Tips | Contact Kitzy | Promote! | Advertise\A\00A9 2003\2013 2006 kitzy.com. All Rights Reserved.";
+    white-space: pre-line;
+    display: block;
+    padding: 14px 24px 22px;
+    text-align: center;
+    margin-top: 16px;
+    font-size: 11px;
+    line-height: 1.8;
+    color: #ffffff;
+    background: var(--ks-navy);
+    border-top: 1px solid #001a66;
+}
+
+/* ---------- Frame ---------- */
+
+.container {
+    max-width: 1120px;
+    gap: 14px;
+    padding-top: 16px;
+    padding-bottom: 0;
+    min-height: 0;
+}
+
+.sidebar,
+.main-content {
+    background: #ffffff;
+    border: 1px solid var(--ks-blue);
+    border-radius: 0;
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.55);
+}
+
+.sidebar {
+    flex-basis: 290px;
+    padding: 14px;
+    overflow: visible;
+}
+
+.sidebar::before {
+    content: none;
+}
+
+/* ---------- Profile ---------- */
+
+/* Name across the top, photo on the left, details beside it */
+.profile-section {
+    margin-top: 0;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 12px;
+    align-items: start;
+}
+
+.name-link {
+    grid-column: 1 / -1;
+    order: -1;
+    margin-bottom: 8px;
+}
+
+.avatar-container {
+    margin-bottom: 14px;
+}
+
+.profile-details {
+    grid-column: 1 / -1;
+}
+
+.avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 0;
+    border: 1px solid #cccccc;
+    padding: 3px;
+    background: #ffffff;
+}
+
+.avatar-link:hover {
+    opacity: 1;
+}
+
+.avatar-container::after {
+    content: "\25CF  Online Now!";
+    display: block;
+    margin-top: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ks-online);
+}
+
+/* Glitter name text */
+.name {
+    font-family: var(--font-display);
+    font-size: 30px;
+    font-weight: 700;
+    color: transparent;
+    background: linear-gradient(90deg, #ff3399, #ffffff 15%, #cc66ff 30%, #ff3399 45%, #ffccee 60%, #ff3399 75%, #ffffff 90%, #ff3399) 0 50% / 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-stroke: 0.6px #cc0066;
+    animation: ks-glitter-text 2.5s linear infinite;
+    margin-bottom: 2px;
+}
+
+.name-link:hover {
+    opacity: 1;
+}
+
+/* Profile details, profile-box style */
+.pronouns {
+    font-size: 12px;
+    color: var(--ks-text);
+    white-space: pre-line;
+    line-height: 1.7;
+    margin-bottom: 14px;
+}
+
+.pronouns::before {
+    content: "\"";
+}
+
+.pronouns::after {
+    content: "\"\A Mood: caffeinated \2615\A View My: Pics | Videos | Playlists";
+    color: var(--ks-muted);
+}
+
+/* Top 8 (well, top 5) */
+.social-links {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px 6px;
+    margin-top: 0;
+    padding: 0 8px 10px;
+    border: 1px solid var(--ks-orange-light);
+    background: #ffffff;
+}
+
+.social-links::before {
+    content: "Kitzy's Friend Space\A Kitzy has 5 friends.";
+    white-space: pre-line;
+    grid-column: 1 / -1;
+    margin: 0 -8px 2px;
+    padding: 5px 8px;
+    font-weight: 700;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--ks-orange);
+    background: var(--ks-orange-light);
+}
+
+.social-links .detail-item {
+    --lcars-chip: transparent;
+    flex-direction: column;
+    gap: 4px;
+    background: transparent;
+    border-radius: 0;
+    padding: 0;
+    font-family: var(--font-body);
+    font-size: 11px;
+    text-align: center;
+}
+
+.detail-icon.social-icon {
+    width: 46px;
+    height: 46px;
+    padding: 9px;
+    fill: var(--ks-navy);
+    background: var(--ks-blue-light);
+    border: 1px solid #cccccc;
+}
+
+.social-links .detail-item:hover .detail-icon.social-icon {
+    background: var(--ks-pink-light);
+    fill: var(--ks-pink);
+}
+
+.detail-link {
+    color: var(--ks-navy);
+    font-weight: 400;
+    word-break: break-word;
+}
+
+.detail-link:hover {
+    color: var(--ks-navy);
+    text-decoration: underline;
+}
+
+.sidebar-section-title {
+    color: var(--ks-orange);
+    font-family: var(--font-display);
+}
+
+/* ---------- Contact box ---------- */
+
+.sidebar-footer {
+    margin-top: 14px;
+    padding: 0 10px 10px;
+    border: 1px solid var(--ks-blue);
+    background: var(--ks-blue-light);
+    font-size: 12px;
+}
+
+.sidebar-footer::before {
+    content: "Contacting Kitzy";
+    display: block;
+    margin: 0 -10px 6px;
+    padding: 4px 8px;
+    font-weight: 700;
+    color: #ffffff;
+    background: var(--ks-blue);
+}
+
+.theme-picker {
+    flex-wrap: wrap;
+}
+
+.theme-picker-label {
+    color: var(--ks-text);
+    font-family: var(--font-body);
+    font-weight: 700;
+}
+
+.theme-picker-label::after {
+    content: " (customize profile)";
+    font-weight: 400;
+    color: var(--ks-muted);
+}
+
+.theme-select {
+    background-color: #ffffff;
+    color: var(--ks-text);
+    border: 1px solid #999999;
+    border-radius: 2px;
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 12px;
+    padding: 3px 26px 3px 8px;
+    background-image: linear-gradient(45deg, transparent 50%, #333 50%), linear-gradient(135deg, #333 50%, transparent 50%);
+}
+
+.theme-select:hover {
+    filter: none;
+    border-color: var(--ks-navy);
+}
+
+.sidebar-footer a {
+    color: var(--ks-navy);
+    font-family: var(--font-body);
+}
+
+.sidebar-footer a:hover {
+    color: var(--ks-navy);
+}
+
+/* ---------- Main column ---------- */
+
+.main-content {
+    overflow: hidden;
+}
+
+/* The profile song. It autoplays, obviously. */
+.main-content::before {
+    content: "\25B6  \2759\2759  \25A0 \00A0\00A0 Now Playing: kitzy_theme_song_FINAL(2).mp3";
+    display: block;
+    padding: 7px 14px 11px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #ffffff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    /* progress bar along the bottom edge, over a dark player */
+    background:
+        linear-gradient(var(--ks-pink), var(--ks-pink)) 0 100% / 40% 4px no-repeat,
+        linear-gradient(#555555, #555555) 0 100% / 100% 4px no-repeat,
+        linear-gradient(180deg, #4a4a4a, #1f1f1f);
+}
+
+/* Nav bar */
+.tab-navigation {
+    background: var(--ks-blue);
+    padding: 6px 12px;
+    gap: 0;
+    border-bottom: 1px solid #4d7fb3;
+}
+
+.tab-button {
+    background: transparent;
+    color: #ffffff;
+    border-radius: 0;
+    padding: 2px 9px;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.tab-button + .tab-button {
+    border-left: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.tab-button:hover {
+    filter: none;
+    text-decoration: underline;
+}
+
+.tab-button.active {
+    box-shadow: none;
+    color: #ffff99;
+    text-decoration: underline;
+}
+
+.breadcrumb-nav {
+    background: #ffffff;
+    border-bottom: 1px solid var(--ks-blue-light);
+    padding: 6px 18px;
+}
+
+.breadcrumb {
+    font-family: var(--font-body);
+    font-size: 11px;
+    color: var(--ks-muted);
+}
+
+.breadcrumb-current {
+    color: var(--ks-text);
+    font-weight: 400;
+}
+
+.breadcrumb-link {
+    color: var(--ks-navy);
+}
+
+/* ---------- Content ---------- */
+
+.tab-content {
+    padding: 16px 20px 22px;
+}
+
+/* The line everyone remembers */
+.tab-content::before {
+    content: "Kitzy is in your extended network";
+    display: block;
+    margin-bottom: 18px;
+    padding: 12px 14px;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--ks-orange);
+    border: 1px solid var(--ks-blue);
+    background: #ffffff;
+}
+
+/* Comments box under everything */
+.tab-content::after {
+    content: "Kitzy's Friends Comments\A Displaying 0 of 0 comments ( View All | Add Comment )";
+    white-space: pre-line;
+    display: block;
+    margin-top: 26px;
+    padding: 5px 10px 8px;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.9;
+    color: var(--ks-orange);
+    background: linear-gradient(var(--ks-orange-light), var(--ks-orange-light)) 0 0 / 100% 1.9em no-repeat, #ffffff;
+    border: 1px solid var(--ks-orange-light);
+}
+
+.markdown-content {
+    color: var(--ks-text);
+}
+
+.markdown-content h1,
+.markdown-content h2,
+.markdown-content h3,
+.markdown-content h4,
+.markdown-content h5,
+.markdown-content h6 {
+    font-family: var(--font-display);
+    font-weight: 700;
+}
+
+.markdown-content h1 {
+    font-size: 22px;
+    color: var(--ks-navy);
+    border-bottom: 1px solid var(--ks-blue);
+    padding-bottom: 6px;
+}
+
+/* Section headers as the orange profile-box bars */
+.markdown-content h2,
+.speaking-section h2 {
+    font-size: 15px;
+    color: var(--ks-orange);
+    background: var(--ks-orange-light);
+    border-bottom: none;
+    padding: 5px 10px;
+}
+
+.markdown-content h3 {
+    font-size: 15px;
+    color: var(--ks-navy);
+}
+
+.markdown-content h4 {
+    font-size: 14px;
+    color: var(--ks-pink);
+}
+
+.markdown-content p,
+.markdown-content li,
+.markdown-content td {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--ks-text);
+}
+
+.markdown-content hr {
+    height: 2px;
+    border: none;
+    border-radius: 0;
+    background: linear-gradient(90deg, var(--ks-pink), var(--ks-blue));
+}
+
+.markdown-content a {
+    color: var(--ks-navy);
+    text-decoration: underline;
+}
+
+.markdown-content a:visited {
+    color: #663399;
+}
+
+.markdown-content a:hover {
+    color: var(--ks-pink);
+}
+
+.markdown-content ul {
+    list-style-type: "\2661  ";
+}
+
+.markdown-content li::marker {
+    color: var(--ks-pink);
+}
+
+.markdown-content code {
+    font-family: var(--font-mono);
+    color: #cc0066;
+    background: #f4f4f4;
+    border-radius: 0;
+}
+
+.markdown-content pre {
+    background: #f4f4f4 !important;
+    border: 1px solid #cccccc;
+    border-radius: 0;
+}
+
+.markdown-content pre code {
+    color: var(--ks-text);
+    font-size: 13px;
+}
+
+.copy-button {
+    background: #ffffff;
+    color: var(--ks-navy);
+    border: 1px solid #999999;
+    border-radius: 2px;
+    font-family: var(--font-body);
+    font-weight: 400;
+}
+
+.copy-button:hover {
+    filter: none;
+    border-color: var(--ks-navy);
+}
+
+.markdown-content blockquote {
+    border-left: 3px solid var(--ks-pink);
+    background: var(--ks-pink-light);
+    color: var(--ks-text);
+    font-style: italic;
+}
+
+.markdown-content img {
+    border-radius: 0;
+    border: 1px solid #cccccc;
+    padding: 3px;
+    background: #ffffff;
+}
+
+.markdown-content table,
+.markdown-content th,
+.markdown-content td {
+    border: 1px solid var(--ks-blue);
+}
+
+.markdown-content th {
+    background: var(--ks-blue);
+    color: #ffffff;
+}
+
+.heading-anchor:hover {
+    color: var(--ks-pink);
+}
+
+/* ---------- Blog list ---------- */
+
+.blog-posts {
+    gap: 14px;
+}
+
+.blog-post-preview,
+.blog-post-preview:hover {
+    background: #ffffff;
+    border: 1px solid var(--ks-blue-light);
+    border-radius: 0;
+    padding: 12px 14px;
+    transform: none;
+    box-shadow: none;
+}
+
+.blog-post-preview:hover {
+    border-color: var(--ks-blue);
+}
+
+.blog-post-preview h3 {
+    font-size: 15px;
+}
+
+.blog-post-preview h3 a {
+    color: var(--ks-navy);
+    text-decoration: none;
+}
+
+.blog-post-preview h3 a:hover {
+    color: var(--ks-navy);
+    text-decoration: underline;
+}
+
+.blog-post-preview > p:not(.post-meta) {
+    font-size: 13px;
+}
+
+.blog-post-preview > p:not(.post-meta)::after {
+    content: "  (view more)";
+    color: var(--ks-navy);
+    font-weight: 700;
+    font-size: 12px;
+}
+
+.post-meta {
+    font-family: var(--font-body);
+    font-size: 11px;
+    color: var(--ks-muted);
+}
+
+.tag-icon {
+    display: none;
+}
+
+.post-tags::before {
+    content: "Category: ";
+    color: var(--ks-muted);
+}
+
+.post-tag,
+.post-tag:hover {
+    background: transparent;
+    color: var(--ks-navy);
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    font-family: var(--font-body);
+    text-decoration: underline;
+}
+
+.post-updated a {
+    color: var(--ks-navy);
+}
+
+.load-more-button,
+.exclude-button {
+    background: #ffffff !important; /* blog.md sets an inline background */
+    color: var(--ks-navy) !important;
+    border: 1px solid #999999 !important;
+    border-radius: 2px !important;
+    font-family: var(--font-body);
+    font-weight: 700;
+}
+
+.load-more-button:hover,
+.exclude-button:hover {
+    filter: none;
+    border-color: var(--ks-navy) !important;
+}
+
+.post-nav {
+    border-top: 1px solid var(--ks-blue-light);
+}
+
+.post-nav-link {
+    border-radius: 0;
+    background: var(--ks-blue-light);
+    color: var(--ks-navy);
+}
+
+.post-nav-link:hover {
+    background: var(--ks-blue);
+    color: #ffffff;
+}
+
+.post-nav-link:hover .post-nav-label,
+.post-nav-link:hover .post-nav-arrow {
+    color: #ffffff;
+}
+
+.post-nav-label,
+.post-nav-arrow {
+    color: var(--ks-navy);
+}
+
+/* ---------- Cards: projects, talks, stats ---------- */
+
+.project-card,
+.pinned-repo,
+.featured-project,
+.speaking-item,
+.speaking-placeholder,
+.stat-card,
+.github-section,
+.exclude-status,
+.error,
+.external-content-error,
+.readme-error {
+    background: #ffffff;
+    border: 1px solid var(--ks-blue);
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.project-card:hover,
+.speaking-item:hover,
+.stat-card:hover {
+    transform: none;
+    border-color: var(--ks-pink);
+}
+
+.project-visibility,
+.repo-visibility,
+.speaking-venue,
+.topic-tag,
+.speaking-type,
+.sidebar-language-tag,
+.sidebar-org-icon {
+    background: var(--ks-blue-light);
+    color: var(--ks-navy);
+    border: 1px solid var(--ks-blue);
+    border-radius: 0;
+    font-family: var(--font-body);
+}
+
+.upcoming-badge {
+    background: var(--ks-orange);
+    color: #ffffff;
+    border-radius: 0;
+    font-family: var(--font-body);
+    animation: ks-pulse 1.6s ease-in-out infinite;
+}
+
+.project-name,
+.repo-name,
+.speaking-title a {
+    color: var(--ks-navy);
+    text-decoration: none;
+}
+
+.project-name:hover,
+.repo-name:hover,
+.speaking-title a:hover {
+    color: var(--ks-navy);
+    text-decoration: underline;
+}
+
+.speaking-thumbnail,
+.speaking-thumbnail img {
+    border-radius: 0;
+}
+
+.stat-number {
+    color: var(--ks-orange);
+}
+
+/* ---------- Misc ---------- */
+
+@media (max-width: 768px) {
+    body::before {
+        content: "kitzy.com";
+        padding: 12px 16px;
+    }
+
+    .sidebar,
+    .main-content {
+        border-radius: 0;
+    }
+
+    .tab-navigation {
+        justify-content: safe center;
+    }
+
+    .tab-content {
+        padding: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after,
+    body {
+        animation: none !important;
+    }
+}

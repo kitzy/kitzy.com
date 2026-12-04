@@ -106,6 +106,9 @@ themes:
       name: "Kitzy's Kaboodle"
       stylesheet: "/assets/css/themes/kaboodle.css"
       fonts: "https://fonts.googleapis.com/css2?family=Comic+Neue:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+    - id: kitzyspace
+      name: "KitzySpace"
+      stylesheet: "/assets/css/themes/kitzyspace.css"
 
 # Site navigation
 navigation:
