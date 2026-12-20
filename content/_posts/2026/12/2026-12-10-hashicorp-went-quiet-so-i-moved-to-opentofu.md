@@ -52,14 +52,6 @@ The S3 backend reads credentials from the standard `AWS_*` environment variables
 
 The DNS plan was also too big to pass to the PR comment through an environment variable. It goes through a file now. And both DNS workflows share one concurrency group, so they can't run at the same time.
 
-## A problem I didn't know I had
-
-Applying the DigitalOcean root redeploys Fleet. The redeploy failed.
-
-Fleet's vulnerability worker had been running at about 100% of its 1 GB of memory for days. The old instance kept limping along. A fresh one got killed on startup. Fleet itself never went down, because it stayed on the previous day's deployment.
-
-I moved that worker to a 2 GB instance. It costs $25 a month instead of $10, and the redeploy went live.
-
 ## Plain text state turned a breach into a rotation project
 
 Rebuilding state kept the old state out of my new setup. It didn't make the old state go away.
