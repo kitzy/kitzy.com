@@ -12,7 +12,7 @@ permalink: /readme/
 ---
 
 ## whoami
-I'm a mix of big-heartedness, curiosity, and creativity. My [Enneagram](https://en.wikipedia.org/wiki/Enneagram_of_Personality) results put me as:  
+I'm Kitzy, a Customer Solutions Architect at [Fleet](https://fleetdm.com). I'm a mix of big-heartedness, curiosity, and creativity. My [Enneagram](https://en.wikipedia.org/wiki/Enneagram_of_Personality) results put me as:  
 - **Type 2 (Helper):** Warm, caring, people-oriented. I want to support others and make the team feel like a safe, connected place.  
 - **Type 7 (Enthusiast):** Energetic, curious, and idea-hungry. I thrive on variety and love chasing possibilities.  
 - **Type 4 (Individualist):** Authentic, creative, and reflective. I bring depth and individuality, sometimes with a flair of moodiness.  
@@ -22,7 +22,6 @@ I have **[AuDHD](https://embrace-autism.com/an-introduction-to-audhd/) (autism +
 - My brain alternates between hyperfocus (deep in the matrix) and scatter (every shiny thing is suddenly fascinating). Both are normal settings for me.   
 - I sometimes interrupt because I think I can already see where you're going, but I'm learning to hit pause and let people land their sentences.  
 - I tend to infodump when I get excited about a topic. If I'm going too deep into the weeds, just redirect me. I won't be offended.  
-- Indirect social cues often fly right over my head. If you need something from me, please just say it directly.
 - Also, did anyone see where I left my AirPods? No, seriously.  
 
 ---
@@ -49,6 +48,7 @@ I have **[AuDHD](https://embrace-autism.com/an-introduction-to-audhd/) (autism +
 - **Seeing the shape of a problem, and questioning the premise.** I think a few steps ahead and spot root causes fast, and I'm as likely to ask "should we be doing this at all?" as "how do we do it?" Point me at something messy and I'll often find the answer is to reframe it entirely.  
 - **Shipping instead of waiting.** I'd rather find a gap and start before I feel ready than wait for permission. A lot of what I've built began as "well, someone should make this." I'm comfortable building the plane while flying it - the details often reveal themselves better in motion than on the runway.  
 - **Making technical things legible.** I write and speak about this work as much as I do it. I'm good at translating the deeply technical into something a human can actually use and care about. Jargon is a tax, and I try not to charge it.  
+- **Checking instead of guessing.** I'll go read the code before I give you an answer. Then I'll try to write it up so the next person doesn't have to ask.  
 - **Making room for other people.** I notice who hasn't spoken yet, and I'll ask the question someone else seems hesitant to raise. I'd rather a meeting hear from everyone than move fast and miss the quiet expert in the corner.  
 - **Being a thinking partner.** Hand me a half-formed idea and I'll volley it back until it's sharper. Collaboration is where I do my best work.  
 
@@ -63,16 +63,17 @@ I have **[AuDHD](https://embrace-autism.com/an-introduction-to-audhd/) (autism +
 ---
 
 ## How I work best
-- **Collaboration fuels me.** I'm happiest when I can bounce ideas around like mental ping-pong.  
-- **Variety keeps me energized.** Give me a buffet of tasks, and I'll happily graze.  
-- **Clear priorities help me focus.** Otherwise I may try to juggle flaming torches *and* chainsaws simultaneously.  
+- **My day has a shape.** Mornings are for focus work, so please protect them. Afternoons are for meetings, because I can't focus alone then anyway. Around 4PM my brain turns to soup. I often get a second wind around 7 or 8.  
+- **Variety keeps me energized,** but ask what I'd drop before you add something.  
+- **I use AI a lot, and I own what I ship.** If it has my name on it, I'm responsible for it. If something reads wrong, tell me.  
 
 ---
 
 ## When I'm around
 - **My responsive hours are roughly 10AM–5PM US Eastern.** Treat that as my SLA, not a fence. If you catch me online outside that window, it's completely fine to ping me, I'll tell you if I'm not up for it.  
-- **Some of my best thinking happens late in the evening.** So it's not unusual to see me drop a message in Slack, file an issue, or open a pull request well after hours. That's just the hamster in my brain deciding it's time to sprint on the wheel.  
-- **None of that is an expectation for you.** A message at the edges of my day is never an demand for a reply at the edges of yours. I do not ever expect anyone to engage outside their normal working hours, full stop.  
+- **I'm often working in the evenings and on some weekends.** So it's not unusual to see me drop a message in Slack, file an issue, or open a pull request well after hours. That's just the hamster in my brain deciding it's time to sprint on the wheel.  
+- **None of that is an expectation for you.** A message at the edges of my day is never a demand for a reply at the edges of yours. I do not ever expect anyone to engage outside their normal working hours, full stop.  
+- **I also mix live sound.** Sometimes I'm on tour while working. I'll tell you ahead of time, work async, and be harder to reach around show time.  
 
 ---
 
@@ -88,7 +89,6 @@ I have **[AuDHD](https://embrace-autism.com/an-introduction-to-audhd/) (autism +
 - **Watch for signals.** When those overloaded signals show up, a little acknowledgment helps more than you'd think.  
 - **Remind me of boundaries.** Sometimes I try to be everyone's emotional support human, and a lot of what I do, community work, writing in public, staying visible, carries a cost that builds up quietly. Remind me it's okay to step back. All the way back, if that's what I need.  
 - **Nudge me toward the basics.** Deep in helping mode, I'll forget to drink water or breathe. A gentle reminder to take care of myself lands better than you'd think.  
-- **Anchor me in priorities.** Help me pick up the right piece first, especially when stress has me scattered.  
 - **Allow my moods.** My Type 4 side sometimes goes "moody indie soundtrack." I don't need fixing; I just need space.  
 - **Humor works.** A well-timed joke resets me better than a motivational poster ever could.  
 
@@ -96,7 +96,7 @@ I have **[AuDHD](https://embrace-autism.com/an-introduction-to-audhd/) (autism +
 
 ## How I like to receive feedback
 
-- **Direct is best.** I don't do well with vague hints. If something's off, say it plainly. I can't fix what I don't know is broken.  
+- **Direct is best.** If something's off, say it plainly. I can't fix what I don't know is broken.  
 - **Kindness matters.** I'm open to constructive criticism, but I'll absorb it more easily if it's framed with care.  
 - **Timely > perfect.** Don't wait weeks to craft the perfect message, tell me soon while it's fresh and actionable.  
 - **Private first, public later.** Critical feedback lands best in private. Positive feedback can be anywhere (and I'll probably beam like a proud raccoon).  
