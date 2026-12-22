@@ -12,7 +12,7 @@ permalink: /readme/
 ---
 
 ## whoami
-I'm Kitzy, a Customer Solutions Architect at [Fleet](https://fleetdm.com). I'm a mix of big-heartedness, curiosity, and creativity. My [Enneagram](https://en.wikipedia.org/wiki/Enneagram_of_Personality) results put me as:  
+I'm a mix of big-heartedness, curiosity, and creativity. My [Enneagram](https://en.wikipedia.org/wiki/Enneagram_of_Personality) results put me as:  
 - **Type 2 (Helper):** Warm, caring, people-oriented. I want to support others and make the team feel like a safe, connected place.  
 - **Type 7 (Enthusiast):** Energetic, curious, and idea-hungry. I thrive on variety and love chasing possibilities.  
 - **Type 4 (Individualist):** Authentic, creative, and reflective. I bring depth and individuality, sometimes with a flair of moodiness.  
@@ -73,7 +73,6 @@ I have **[AuDHD](https://embrace-autism.com/an-introduction-to-audhd/) (autism +
 - **My responsive hours are roughly 10AM–5PM US Eastern.** Treat that as my SLA, not a fence. If you catch me online outside that window, it's completely fine to ping me, I'll tell you if I'm not up for it.  
 - **I'm often working in the evenings and on some weekends.** So it's not unusual to see me drop a message in Slack, file an issue, or open a pull request well after hours. That's just the hamster in my brain deciding it's time to sprint on the wheel.  
 - **None of that is an expectation for you.** A message at the edges of my day is never a demand for a reply at the edges of yours. I do not ever expect anyone to engage outside their normal working hours, full stop.  
-- **I also mix live sound.** Sometimes I'm on tour while working. I'll tell you ahead of time, work async, and be harder to reach around show time.  
 
 ---
 
